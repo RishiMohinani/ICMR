@@ -1,6 +1,6 @@
 import express, { response } from "express";
 const router = express.Router();
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import jwt, { decode } from "jsonwebtoken"
 import 'dotenv/config'
 import { User } from "../Database/user.js";
