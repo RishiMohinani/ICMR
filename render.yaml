@@ -9,7 +9,7 @@ services:
       - key: MONGO_URL
         sync: false
       - key: CLIENT_URL
-        sync: false
+        value: https://icmr-two.vercel.app
       - key: SERVER_URL
         sync: false
       - key: SESSION_SECRET
