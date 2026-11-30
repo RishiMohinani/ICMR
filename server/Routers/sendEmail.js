@@ -70,9 +70,9 @@ router.get("/getotp", (req, res) => {
                 console.log(err);
             })
         }).catch((err) => {
-            console.log("HEllo");
+            console.error("Failed to send OTP email:", err);
             res.json({
-                error: err
+                error: "Could not send the OTP email. Please try again later."
             })
         })
     }
