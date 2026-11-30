@@ -166,3 +166,141 @@
 .container a :hover{
     color:#152266;
 }
+/* Delete account button + confirmation box */
+.account-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8vw;
+}
+
+.delete-account {
+    height: 5vh;
+    border: 1px solid #b42318;
+    background-color: white;
+    color: #b42318;
+    border-radius: 99px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 1.5vw;
+    font-size: 1.2vw;
+}
+
+.delete-account:hover {
+    background-color: #fef3f2;
+}
+
+.delete-account-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+.delete-account-box {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+    font-family: "Inter", sans-serif;
+    box-shadow: rgba(0, 0, 0, 0.25) 0 10px 40px;
+}
+
+.delete-account-box h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.delete-account-box p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #344054;
+}
+
+.delete-account-box label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.delete-account-box input {
+    padding: 10px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.delete-account-box .delete-account-error {
+    color: #b42318;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.delete-account-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.delete-account-actions button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+    background: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-account-actions .danger {
+    background: #b42318;
+    border-color: #b42318;
+    color: white;
+}
+
+.delete-account-actions button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@media (max-width: 700px) {
+    /* The logos were sized by screen height, which made the row ~930px wide on
+       phones and forced the whole site to zoom out. Shrink and wrap them instead. */
+    .navbar {
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 12px;
+        padding: 10px 16px;
+    }
+
+    .ICMRLogo img,
+    .secondLogo img {
+        height: 44px;
+    }
+
+    .PUIcon img {
+        height: 32px;
+    }
+
+    .delete-account,
+    .logout {
+        height: auto;
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .delete-account p,
+    .logout p {
+        margin: 0;
+    }
+}

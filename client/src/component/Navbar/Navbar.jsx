@@ -9,6 +9,7 @@ import { useUserInfo } from '../../contexts/User';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import FillFormMenu from './FillFormMenu';
+import DeleteAccount from './DeleteAccount';
 
 export default function Navbar() {
 
@@ -80,7 +81,8 @@ export default function Navbar() {
                 <button onClick={() => scrollToSection("goal-section")}><p>Goals</p></button>
                 <button onClick={handleClick}><p>Data Collection</p></button>
                 </div>
-                <div>
+                <div className='account-actions'>
+                <DeleteAccount onDeleted={() => setMenuState(false)} />
                 <button className='logout' onClick={handleLogOut}><p>Logout</p></button>
                 </div>
             </div>
