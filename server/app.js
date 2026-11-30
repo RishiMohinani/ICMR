@@ -16,10 +16,14 @@ import AMBULANCEROUTER from "./Routers/Ambulance.js";
 const mongoURL = process.env.MONGO_URL;
 const client = process.env.CLIENT_URL;
 
-mongoose
+// Fail fast instead of hanging requests when the database isn't reachable.
+mongoose.set("bufferCommands", false);
+
+const dbReady = mongoose
   .connect(mongoURL)
   .then(() => {
     console.log("Database connected...");
+    return true;
   })
   .catch((err) => {
     console.log(err);
@@ -51,6 +55,12 @@ app.use(
     credentials: true,
   })
 );
+
+// Without a database every API call would fail; say so clearly.
+app.use(async (req, res, next) => {
+  if (req.path === "/" || (await dbReady)) return next();
+  res.status(503).json({ error: "Database is not connected. Set MONGO_URL on the server." });
+});
 
 app.use(router);
 app.use(emailRouter);
