@@ -17,6 +17,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ICMR</title>
   <style>
+    html,
+    body {
+      /* Slide-in animations start elements past the right edge; "clip" hides
+         that without a horizontal scrollbar flash, and unlike "hidden" it
+         keeps sticky menus working. */
+      overflow-x: clip;
+    }
+
     body {
       margin: 0;
       padding: 0;

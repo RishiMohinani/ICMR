@@ -8,12 +8,6 @@
  */
 @media (max-width: 700px) {
     /* ---------- Page width ---------- */
-    html,
-    body {
-        /* Fade-in animations start elements off to the side; don't let them widen the page. */
-        overflow-x: clip;
-    }
-
     img,
     video {
         max-width: 100%;
