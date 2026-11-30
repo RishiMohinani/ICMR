@@ -1,27 +1,40 @@
 import express from "express";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
 import 'dotenv/config'
 import { User } from "../Database/user.js";
 import { Otp } from "../Database/otp.js";
 import { rateLimit } from "../utils/rateLimit.js";
+import { signToken, verifyToken, bearerToken } from "../utils/token.js";
 import requireAuth from "../middleware/requireAuth.js";
 
 const router = express.Router();
-const jwt_secret = process.env.JWT_SECRET;
+const json = express.json({ limit: "10kb" });
 
 const SITES = ["Ludhiana, Punjab", "Vadodara, Gujarat", "Vidisha, Madhya Pradesh", "Puri, Odisha", "Puducherry"];
+const MIN_PASSWORD = 8;
+const MAX_PASSWORD = 128;
+// One message for every failed sign-in, so it can't be used to find out
+// which email addresses have accounts.
+const BAD_LOGIN = "Email or password is wrong";
 
-const signToken = (username) => jwt.sign({ username }, jwt_secret, { expiresIn: '1h' });
+// Compared against when an account doesn't exist, so failed sign-ins take the
+// same time either way and response timing doesn't reveal which emails exist.
+const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 12);
 
-router.post("/register", rateLimit("register", 10, 15 * 60), async (req, res) => {
-    const username = String(req.headers.username || "").trim().toLowerCase();
-    const name = String(req.headers.name || "").trim();
-    const password = String(req.headers.password || "");
-    const sitename = String(req.headers.sitename || "");
+const str = (value) => (typeof value === "string" ? value : "");
+const emailKey = (req) => str(req.body?.username).trim().toLowerCase() || "none";
 
-    if (!username || !name || password.length < 6) {
-        return res.status(400).json({ error: "Please fill in your name, email and a password of at least 6 characters." });
+router.post("/register", json, rateLimit("register", 10, 15 * 60), async (req, res) => {
+    const username = str(req.body?.username).trim().toLowerCase();
+    const name = str(req.body?.name).trim().slice(0, 100);
+    const password = str(req.body?.password);
+    const sitename = str(req.body?.sitename);
+
+    if (!username || !name) {
+        return res.status(400).json({ error: "Please fill in your name and email." });
+    }
+    if (password.length < MIN_PASSWORD || password.length > MAX_PASSWORD) {
+        return res.status(400).json({ error: `Password must be at least ${MIN_PASSWORD} characters long.` });
     }
     if (!SITES.includes(sitename)) {
         return res.status(400).json({ error: "Please select your site." });
@@ -38,14 +51,14 @@ router.post("/register", rateLimit("register", 10, 15 * 60), async (req, res) =>
             return res.json({ error: "This username / email already exists." });
         }
 
-        const hash = await bcrypt.hash(password, 10);
+        const hash = await bcrypt.hash(password, 12);
         const user = await User.create({ name, password: hash, username, sitename });
         await Otp.deleteMany({ email: username });
 
         res.status(200).json({
             success: "Registration completed!",
             user,
-            token: signToken(username)
+            token: await signToken(username)
         });
     } catch (err) {
         console.error("Sign up failed:", err);
@@ -57,12 +70,12 @@ router.post("/register", rateLimit("register", 10, 15 * 60), async (req, res) =>
 router.get("/localauth", async (req, res) => {
     let payload;
     try {
-        payload = jwt.verify(String(req.query.token || ""), jwt_secret);
+        payload = await verifyToken(bearerToken(req));
     } catch {
         return res.status(401).json({ error: "you are not authorised" });
     }
     try {
-        const user = await User.findOne({ username: payload.username });
+        const user = await User.findOne({ username: String(payload.username) });
         if (!user) {
             return res.status(401).json({ error: "you are not authorised" });
         }
@@ -73,44 +86,44 @@ router.get("/localauth", async (req, res) => {
 });
 
 
-// 20 sign-in attempts per IP address every 15 minutes, to slow password guessing.
-router.get("/signin", rateLimit("signin", 20, 15 * 60), async (req, res) => {
-    const password = String(req.headers.password || "");
-    const username = String(req.headers.username || "").trim();
+// Limited to 20 attempts per IP address and 10 per account every 15 minutes,
+// to slow down password guessing.
+router.post(
+    "/signin",
+    json,
+    rateLimit("signin", 20, 15 * 60),
+    rateLimit("signin-account", 10, 15 * 60, emailKey),
+    async (req, res) => {
+        const password = str(req.body?.password);
+        const username = str(req.body?.username).trim();
 
-    try {
-        // Older accounts may have been saved with capital letters in the email.
-        const user = await User.findOne({ username: { $in: [username, username.toLowerCase()] } });
-        if (!user) {
-            return res.status(401).json({ error: "This user does not exist" });
+        try {
+            // Older accounts may have been saved with capital letters in the email.
+            const user = await User.findOne({ username: { $in: [username, username.toLowerCase()] } });
+            // Google-only accounts have no password and can't sign in this way.
+            const ok = await bcrypt.compare(password, user?.password || DUMMY_HASH);
+            if (!user || !user.password || !ok) {
+                return res.status(401).json({ error: BAD_LOGIN });
+            }
+            res.status(200).json({
+                success: "You are signed in!",
+                user,
+                token: await signToken(user.username)
+            });
+        } catch (err) {
+            console.error("Sign in failed:", err);
+            res.status(500).json({ error: "Error occurred in sign in!" });
         }
-        if (!user.password) {
-            return res.status(401).json({ error: "This account uses Google sign-in. Please sign in with Google." });
-        }
-        if (!(await bcrypt.compare(password, user.password))) {
-            return res.status(401).json({ error: "Password is wrong" });
-        }
-        res.status(200).json({
-            success: "You are signed in!",
-            user,
-            token: signToken(user.username)
-        });
-    } catch (err) {
-        console.error("Sign in failed:", err);
-        res.status(401).json({ error: "Error occurred in sign in!" });
     }
-});
+);
 
 
 // Deletes the signed-in user's own account. Needs the login token and, for
 // email/password accounts, the password too, so a leaked token alone can't do it.
-router.delete("/account", rateLimit("delete-account", 10, 15 * 60), requireAuth, async (req, res) => {
+router.delete("/account", json, rateLimit("delete-account", 10, 15 * 60), requireAuth, async (req, res) => {
     try {
-        const user = await User.findOne({ username: req.auth.username });
-        if (!user) {
-            return res.status(404).json({ error: "This account no longer exists." });
-        }
-        if (user.password && !(await bcrypt.compare(String(req.headers.password || ""), user.password))) {
+        const user = req.user;
+        if (user.password && !(await bcrypt.compare(str(req.body?.password), user.password))) {
             return res.status(401).json({ error: "Password is wrong" });
         }
         await User.deleteOne({ _id: user._id });

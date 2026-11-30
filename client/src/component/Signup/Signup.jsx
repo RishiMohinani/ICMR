@@ -63,20 +63,18 @@ export default function SignUp() {
         if (SignupData.Password !== SignupData.confirmPassword) {
             alert("Password & Confirm Password does not match");
 
-        } else if (SignupData.Password.length < 6) {
-            alert("Password must be at least 6 characters long");
+        } else if (SignupData.Password.length < 8) {
+            alert("Password must be at least 8 characters long");
 
         } else if (!selectSite.status) {
             alert("Select site first")
         } else {
             try {
-                const response = await axios.post(`${url}/register`, {}, {
-                    headers: {
-                        "Username": SignupData.Username,
-                        "Name": SignupData.Name,
-                        "Password": SignupData.Password,
-                        "siteName" : selectSite.siteName
-                    }
+                const response = await axios.post(`${url}/register`, {
+                    username: SignupData.Username,
+                    name: SignupData.Name,
+                    password: SignupData.Password,
+                    sitename: selectSite.siteName
                 })
                 if (response.data.error) {
                     alert(response.data.error)

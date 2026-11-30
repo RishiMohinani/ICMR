@@ -33,10 +33,8 @@ export default function DeleteAccount({ onDeleted }) {
         setError("");
         try {
             await axios.delete(`${server}/account`, {
-                headers: {
-                    Authorization: `Bearer ${localStorage.getItem("token")}`,
-                    ...(needsPassword ? { password } : {}),
-                },
+                headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+                data: needsPassword ? { password } : {},
             });
             localStorage.removeItem("token");
             setUser({});

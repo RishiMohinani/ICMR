@@ -14,6 +14,14 @@ const url = import.meta.env.VITE_SERVER;
 export default function SignIn() {
     useEffect(()=> {
         AOS.init({duration:2000})
+        // Google login sends people back here with ?error=... if it failed.
+        const error = new URLSearchParams(window.location.search).get("error");
+        if (error) {
+            alert(error === "google-email"
+                ? "Google did not share a verified email address. Please try another account or sign in with email."
+                : "Google sign-in failed. Please try again.");
+            window.history.replaceState(null, "", window.location.pathname);
+        }
     }, []);
     const { user, setUser, loggedIn, setloggedIn } = useUserInfo();
     const [signIn, setsignIn] = useState(false);
@@ -48,11 +56,9 @@ export default function SignIn() {
 
         if (isEmailValid) {
             try {
-                const { data } = await axios.get(`${url}/signin`, {
-                    headers: {
-                        username: SigninData.Email,
-                        password: SigninData.Password
-                    }
+                const { data } = await axios.post(`${url}/signin`, {
+                    username: SigninData.Email,
+                    password: SigninData.Password
                 })
                 console.log(data);
                 setUser(data.user);

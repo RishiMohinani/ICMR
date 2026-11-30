@@ -17,8 +17,15 @@ export async function isRateLimited(key, max, windowSeconds) {
     return doc.count > max;
 }
 
+// Vercel sets these headers itself, so visitors can't fake them. The usual
+// X-Forwarded-For header can be set by anyone and must not be trusted.
 export function clientIp(req) {
-    return req.ip || req.headers["x-forwarded-for"]?.split(",")[0]?.trim() || "unknown";
+    return (
+        req.headers["x-vercel-forwarded-for"]?.split(",")[0]?.trim() ||
+        req.headers["x-real-ip"] ||
+        req.socket?.remoteAddress ||
+        "unknown"
+    );
 }
 
 // Wraps a route so requests over the limit get a 429 instead of running.

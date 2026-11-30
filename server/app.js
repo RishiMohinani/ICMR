@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import "dotenv/config";
 import cors from "cors";
+import helmet from "helmet";
 import passport from "passport";
 import router from "./AuthRouters/auth.js";
 import emailRouter from "./Routers/sendEmail.js";
@@ -31,6 +32,15 @@ const dbReady = mongoose
 
 const app = express();
 app.enable("trust proxy");
+
+// Standard security headers. The API only returns JSON and redirects, so it
+// allows nothing to be loaded or framed.
+app.use(
+  helmet({
+    contentSecurityPolicy: { directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } },
+    crossOriginResourcePolicy: { policy: "same-site" },
+  })
+);
 
 // Login uses JWTs (no server sessions), so passport only runs the Google OAuth step.
 app.use(passport.initialize());

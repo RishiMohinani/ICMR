@@ -85,7 +85,9 @@ function App() {
     const token = localStorage.getItem("token");
     if (!token || token === "null") return;
     try {
-      const { data } = await axios.get(`${url}/localauth?token=${encodeURIComponent(token)}`);
+      const { data } = await axios.get(`${url}/localauth`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
       setUser(data.user);
       setloggedIn(true)
     } catch (error) {
