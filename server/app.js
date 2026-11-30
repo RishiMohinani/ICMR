@@ -67,7 +67,12 @@ app.get("/", (req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`server is running on port ${PORT}`);
-});
+// On Vercel the platform serves the exported app; elsewhere (local, Render) listen on a port.
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`server is running on port ${PORT}`);
+  });
+}
+
+export default app;
