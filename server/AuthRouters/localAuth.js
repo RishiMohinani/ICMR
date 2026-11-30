@@ -5,6 +5,7 @@ import 'dotenv/config'
 import { User } from "../Database/user.js";
 import { Otp } from "../Database/otp.js";
 import { rateLimit } from "../utils/rateLimit.js";
+import requireAuth from "../middleware/requireAuth.js";
 
 const router = express.Router();
 const jwt_secret = process.env.JWT_SECRET;
@@ -97,6 +98,27 @@ router.get("/signin", rateLimit("signin", 20, 15 * 60), async (req, res) => {
     } catch (err) {
         console.error("Sign in failed:", err);
         res.status(401).json({ error: "Error occurred in sign in!" });
+    }
+});
+
+
+// Deletes the signed-in user's own account. Needs the login token and, for
+// email/password accounts, the password too, so a leaked token alone can't do it.
+router.delete("/account", rateLimit("delete-account", 10, 15 * 60), requireAuth, async (req, res) => {
+    try {
+        const user = await User.findOne({ username: req.auth.username });
+        if (!user) {
+            return res.status(404).json({ error: "This account no longer exists." });
+        }
+        if (user.password && !(await bcrypt.compare(String(req.headers.password || ""), user.password))) {
+            return res.status(401).json({ error: "Password is wrong" });
+        }
+        await User.deleteOne({ _id: user._id });
+        await Otp.deleteMany({ email: user.username });
+        res.json({ success: "Your account has been deleted." });
+    } catch (err) {
+        console.error("Account deletion failed:", err);
+        res.status(500).json({ error: "Could not delete the account. Please try again." });
     }
 });
 

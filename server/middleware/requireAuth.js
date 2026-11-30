@@ -6,7 +6,7 @@ export default function requireAuth(req, res, next) {
     const header = req.headers.authorization || "";
     const token = header.startsWith("Bearer ") ? header.slice(7) : null;
     if (!token) {
-        return res.status(401).json({ error: "Please sign in to submit this form." });
+        return res.status(401).json({ error: "Please sign in first." });
     }
     try {
         req.auth = jwt.verify(token, process.env.JWT_SECRET);
