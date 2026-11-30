@@ -9,11 +9,11 @@ router.get("/getotp", (req, res) => {
     const OTP = otpGenerator.generate(6, { upperCaseAlphabets: false, specialChars: false, lowerCaseAlphabets: false });
     const sendEmail = async () => {
         const transporter = nodemailer.createTransport({
-            host: 'smtp-relay.brevo.com',
-            port: 587,
+            host: process.env.SMTP_HOST || 'smtp-relay.brevo.com',
+            port: Number(process.env.SMTP_PORT) || 587,
             auth: {
-                user: '210305105039@paruluniversity.ac.in',
-                pass: '8yJx3OBGdLrCp06j'
+                user: process.env.SMTP_USER,
+                pass: process.env.SMTP_PASS
             }
         });
 
@@ -21,7 +21,7 @@ router.get("/getotp", (req, res) => {
         async function main() {
             // const src = ""
             const info = await transporter.sendMail({
-                from: '<ICMR@gmail.com>', // sender address
+                from: process.env.EMAIL_FROM, // sender address
                 to: `${req.query.email}`, // list of receivers
                 subject: "Here's the otp you requested", // Subject line
                 html: `<h1>${OTP}</h1><br/> <br/> <p>If you did not request it kindly ignore.</>`, // html body

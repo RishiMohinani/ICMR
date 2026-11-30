@@ -5,7 +5,7 @@ import '../Form.css'
 const LocationButton = ({ setter, name, heading }) => {
   const [coordinates, setCoordinates] = useState({ latitude: null, longitude: null });
   const [locationDetails, setLocationDetails] = useState({ district: '', state: '' });
-  const apiKey = 'APIKYEOVERHERE'; // Replace with your OpenCage API key
+  const apiKey = import.meta.env.VITE_OPENCAGE_API_KEY;
 
   const getLocation = () => {
     if (navigator.geolocation) {
