@@ -13,7 +13,7 @@ import HFAT1ROUTER from "./Routers/HFAT-1.js";
 import HFAT3ROUTER from "./Routers/HFAT-3.js";
 import HFAT2ROUTER from "./Routers/HFAT-2.js";
 import AMBULANCEROUTER from "./Routers/Ambulance.js";
-const mongoURL = process.env.MONGO_URL;
+const mongoURL = process.env.MONGO_URL || process.env.MONGODB_URI;
 const client = process.env.CLIENT_URL;
 
 // Fail fast instead of hanging requests when the database isn't reachable.
