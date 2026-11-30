@@ -21,7 +21,7 @@ router.get("/getotp", (req, res) => {
         async function main() {
             // const src = ""
             const info = await transporter.sendMail({
-                from: process.env.EMAIL_FROM, // sender address
+                from: process.env.EMAIL_FROM || `ICMR <${process.env.SMTP_USER}>`, // sender address
                 to: `${req.query.email}`, // list of receivers
                 subject: "Here's the otp you requested", // Subject line
                 html: `<h1>${OTP}</h1><br/> <br/> <p>If you did not request it kindly ignore.</>`, // html body
