@@ -1,0 +1,409 @@
+/*
+ * Phone layout (screens up to 700px wide).
+ *
+ * The site was designed for desktop: most sizes are a percentage of the screen
+ * width (vw), so on a phone text shrinks to ~5px, and fixed-width pieces push
+ * pages wider than the screen. These rules only apply on small screens; the
+ * desktop layout is unchanged.
+ */
+@media (max-width: 700px) {
+    /* ---------- Page width ---------- */
+    html,
+    body {
+        /* Fade-in animations start elements off to the side; don't let them widen the page. */
+        overflow-x: clip;
+    }
+
+    img,
+    video {
+        max-width: 100%;
+        height: auto;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Wide tables scroll sideways inside the page instead of widening it. */
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    /* ---------- Readable text ---------- */
+    h1 {
+        font-size: 24px !important;
+        line-height: 1.3 !important;
+    }
+
+    h2 {
+        font-size: 20px !important;
+        line-height: 1.3 !important;
+    }
+
+    h3,
+    h4 {
+        font-size: 16px !important;
+        line-height: 1.4 !important;
+    }
+
+    h5,
+    h6 {
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+    }
+
+    p,
+    li,
+    label,
+    span,
+    td,
+    th,
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    .error-msg {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+    }
+
+    input,
+    select,
+    textarea {
+        /* 16px stops iPhones from zooming in when a field is tapped. */
+        font-size: 16px !important;
+    }
+
+    /* ---------- Home page (logged out) ---------- */
+    .fpage_main {
+        height: auto;
+    }
+
+    .fpage_navbar {
+        flex-direction: column;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 16px;
+        height: auto;
+    }
+
+    .morepage,
+    .signin-up {
+        height: auto;
+        margin-left: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .morepage-buttons,
+    .signin-up-buttons {
+        padding: 8px 12px !important;
+        height: auto !important;
+        width: auto !important;
+        font-size: 14px !important;
+    }
+
+    .main_section {
+        flex-direction: column;
+        padding: 16px;
+        gap: 16px;
+        height: auto;
+    }
+
+    .fpage_content {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .hero {
+        width: 100% !important;
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero img {
+        width: 80% !important;
+        max-width: 320px;
+    }
+
+    /* ---------- Home page (logged in) ---------- */
+    .buttons-grid {
+        height: auto;
+        padding: 8px 16px;
+        gap: 8px;
+    }
+
+    .nav-btn {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+
+    .nav-btn button {
+        margin-right: 0;
+        padding: 6px 0;
+    }
+
+    #aim-section,
+    #objective-section,
+    #outcome-section,
+    #goal-section {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        height: auto !important;
+    }
+
+    /* ---------- About Project ---------- */
+    #InfoPage {
+        display: flex !important;
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+        height: auto;
+    }
+
+    #InfoPage .firstParagraph,
+    .second-section,
+    .img-section {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .img-section img {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    /* ---------- Project Sites ---------- */
+    .map_main {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    .map_main img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* ---------- Sign in / Sign up ---------- */
+    .main-signin-div,
+    .main-signup-div {
+        flex-direction: column;
+        padding: 16px;
+        height: auto;
+    }
+
+    /* The illustration next to the form is decorative; hide it to save space. */
+    #signin-rightside-img,
+    #signup-rightside-img {
+        display: none;
+    }
+
+    #signin-form,
+    #signup-form {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #signin-form form,
+    #signup-form form {
+        width: 100% !important;
+    }
+
+    #signin-form input,
+    #signup-form input,
+    #signup-form select,
+    #signin-form button,
+    #signup-form button {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 44px;
+    }
+
+    /* Google sign-in button */
+    .o-auth-icons,
+    .oauth-div {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    .o-auth-icons div img,
+    .oauth-div div img {
+        width: auto !important;
+        height: 44px !important;
+    }
+
+    /* ---------- Contact Us ---------- */
+    .contactus_first_page {
+        flex-direction: column;
+        width: 100%;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    .contactus_img,
+    .contactus_content {
+        width: 100% !important;
+    }
+
+    /* Decorative illustration: keep it small so the form is visible. */
+    .contactus_img img {
+        width: auto !important;
+        max-width: 100% !important;
+        max-height: 180px !important;
+        height: auto !important;
+    }
+
+    .contactus_img > div {
+        display: flex;
+        justify-content: center;
+    }
+
+    .contextus_form,
+    .contextus_form form,
+    .contextus_form form > div,
+    .contextus_form input,
+    .contextus_form textarea {
+        width: 100% !important;
+    }
+
+    /* ---------- Survey forms ---------- */
+    /* Every form page puts the section list (.sidePanel) beside the form. */
+    #site-info,
+    section:has(> .sidePanel) {
+        flex-direction: column;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    /* The list of form sections becomes a short scrollable strip above the form. */
+    .sidePanel {
+        position: static;
+        width: auto;
+        height: auto;
+        max-height: 160px;
+        margin: 0;
+        padding: 0 12px;
+        border-radius: 8px;
+    }
+
+    .innerdiv {
+        padding: 8px 0;
+    }
+
+    .innerdiv p {
+        padding: 4px 8px;
+        border-radius: 6px;
+    }
+
+    .siteInfo {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        border-radius: 8px;
+    }
+
+    .formhdr {
+        position: static;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 4px 12px;
+    }
+
+    .formcontent {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 12px 16px;
+    }
+
+    .formcontent .block,
+    .formcontent form,
+    .formcontent form > div,
+    .location-button-container,
+    .datetime,
+    .subtext,
+    .h3block {
+        width: 100% !important;
+        max-width: 100%;
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    /* Answer options: give each one room and a comfortable tap target. */
+    .formcontent label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .formcontent input[type="radio"],
+    .formcontent input[type="checkbox"] {
+        width: 18px !important;
+        height: 18px !important;
+        flex: none;
+    }
+
+    .formcontent input[type="text"],
+    .formcontent input[type="number"],
+    .formcontent input[type="date"],
+    .formcontent input[type="time"],
+    .formcontent input[type="email"],
+    .formcontent input:not([type]),
+    .formcontent select,
+    .formcontent textarea {
+        width: 100% !important;
+        min-height: 40px;
+        padding: 6px 10px !important;
+    }
+
+    .tableinput {
+        width: 140px !important;
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+    }
+
+    .prevbtn,
+    .nextbtn,
+    .cancelbtn {
+        padding: 10px 18px !important;
+        border-radius: 6px !important;
+        font-size: 15px !important;
+    }
+
+    /* Confirmation pop-up on form submit. */
+    .popup {
+        width: calc(100% - 32px) !important;
+        left: 16px !important;
+        right: 16px !important;
+        transform: none !important;
+        box-sizing: border-box;
+        padding: 16px !important;
+    }
+
+    .popup span {
+        font-size: 14px !important;
+    }
+}
