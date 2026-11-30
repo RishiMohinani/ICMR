@@ -58,6 +58,12 @@ app.use(async (req, res, next) => {
   res.status(503).json({ error: "Database is not connected. Set MONGO_URL on the server." });
 });
 
+app.get("/", (req, res) => {
+  res.json({
+    message: "this site has been deployed!",
+  });
+});
+
 app.use(router);
 app.use(emailRouter);
 app.use(verifyEmailRouter);
@@ -84,12 +90,6 @@ app.use((err, req, res, next) => {
   }
   console.error("Unhandled error:", err);
   res.status(500).json({ error: "Something went wrong. Please try again." });
-});
-
-app.get("/", (req, res) => {
-  res.json({
-    message: "this site has been deployed!",
-  });
 });
 
 // On Vercel the platform serves the exported app; elsewhere (local, Render) listen on a port.
