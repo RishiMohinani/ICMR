@@ -4,7 +4,7 @@ import SidePanel from './SidePanelHFAT2';
 import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
 import InputField from '../child-comp/InputField';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
 import AOS from 'aos'
@@ -16,7 +16,7 @@ function Form2B() {
     AOS.init({duration:2000})
   }, []);
 
-  turnOffbutton();
+  useTurnOffButton();
   var form2b = setLocalStorage("form2b",
   {H2B1: "",H2B2: "",H2B3: "",H2B4: "",H2B5: "",H2B6: "",H2B7: [], H2B8: [""],H2B9: "",H2B10: ""})
 

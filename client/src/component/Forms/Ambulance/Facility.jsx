@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Checkbox from "../child-comp/Checkbox";
 import SidePanel from "./SidePanelAmbulance";
-import Buttons from "../child-comp/Buttons";
 import Radio from "../child-comp/Radio";
 import InputField from "../child-comp/InputField";
-import { handleChange, turnOffbutton } from "../helpers";
+import { handleChange, useTurnOffButton } from "../helpers";
 import AMB1 from "./table/AMB1";
 import AMB2 from "./table/AMB2";
 import Heading from "../../Heading/Heading.jsx";
@@ -13,7 +12,7 @@ import LastButton from "../child-comp/LastButton.jsx";
 import LocationButton from "../child-comp/Location.jsx";
 
 function Facility() {
-  turnOffbutton();
+  useTurnOffButton();
 
   var ambulance = setLocalStorage("ambulance", {
     AMB1: "",

@@ -1,9 +1,8 @@
 import express from "express";
-import bodyParser from "body-parser";
 import { AMBULANCEController } from "../controller/Ambulance.js";
+import requireAuth from "../middleware/requireAuth.js";
 
 const router = express.Router();
-const jsonparser = bodyParser.json();
-router.post("/AMBULANCE", jsonparser, AMBULANCEController);
+router.post("/AMBULANCE", express.json({ limit: "4mb" }), requireAuth, AMBULANCEController);
 
 export default router;

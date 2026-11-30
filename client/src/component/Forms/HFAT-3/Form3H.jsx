@@ -4,13 +4,13 @@ import SidePanel from './SidePanelHFAT3';
 import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
 import InputField from '../child-comp/InputField';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
 
 
 function Form3H() {
-  turnOffbutton();
+  useTurnOffButton();
 
   var form3h = setLocalStorage("form3h",
     { H3H1: "", H3H2: "", H3H3: "", H3H4: "", H3H5: "", H3H6: "", H3H7: "", H3H8: [""], H3H9: "" })

@@ -1,12 +1,10 @@
 import SidePanel from './SidePanelCST.jsx';
-import Checkbox from '../child-comp/Checkbox.jsx';
 import Radio from '../child-comp/Radio.jsx';
-import { Link } from 'react-router-dom';
 import "../Form.css"
 import React, { useEffect, useState } from 'react'
 import Buttons from '../child-comp/Buttons.jsx';
 import InputField from '../child-comp/InputField.jsx';
-import { turnOffbutton, handleChange } from '../helpers.js';
+import { useTurnOffButton, handleChange } from '../helpers.js';
 import setLocalStorage from '../setLocalStorage.js';
 import Heading from '../../Heading/Heading';
 import ShortUniqueId from "short-unique-id"
@@ -16,7 +14,7 @@ console.log(uid.rnd());
 
 function FormA1() {
   var forma1 = setLocalStorage("forma1", { AA1: "", AA2: "", AA3: "", AA4: "" })
-  turnOffbutton();
+  useTurnOffButton();
 
   const date = new Date();
   const [formA1, setFormA1] = useState(JSON.parse(forma1))

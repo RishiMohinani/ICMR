@@ -1,9 +1,8 @@
 import express from "express";
-import bodyParser from "body-parser"
 import { HFAT3Controller } from "../controller/HFAT-3.js";
+import requireAuth from "../middleware/requireAuth.js";
 
 const router = express.Router();
-const jsonparser = bodyParser.json()
-router.post("/HFAT-3",jsonparser,HFAT3Controller)
+router.post("/HFAT-3", express.json({ limit: "4mb" }), requireAuth, HFAT3Controller);
 
 export default router;

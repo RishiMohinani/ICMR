@@ -1,6 +1,4 @@
 import GoogleImg from '../../assets/Google_Icon.png';
-import { useEffect } from 'react';
-import axios from "axios"
 const url = import.meta.env.VITE_SERVER;
 
 export default function Google() {

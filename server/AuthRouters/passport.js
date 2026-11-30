@@ -22,12 +22,3 @@ if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
 } else {
     console.warn("GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET not set: Google login is disabled");
 }
-
-
-passport.serializeUser((user, cb) => {
-    cb(null, user);
-})
-
-passport.deserializeUser((user, cb) => {
-    cb(null, user);
-})

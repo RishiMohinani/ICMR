@@ -1,86 +1,40 @@
-import express, { response } from "express";
-import nodemailer from "nodemailer"
-const router = express.Router();
-import otpGenerator from "otp-generator";
-import { Otp } from "../Database/otp.js"
+import express from "express";
+import crypto from "crypto";
+import { Otp } from "../Database/otp.js";
+import { sendMail, EMAIL_RE } from "../utils/mailer.js";
+import { rateLimit, isRateLimited } from "../utils/rateLimit.js";
 
-router.get("/getotp", (req, res) => {
-    // console.log(req.query.email);
-    const OTP = otpGenerator.generate(6, { upperCaseAlphabets: false, specialChars: false, lowerCaseAlphabets: false });
-    const sendEmail = async () => {
-        const transporter = nodemailer.createTransport({
-            host: process.env.SMTP_HOST || 'smtp-relay.brevo.com',
-            port: Number(process.env.SMTP_PORT) || 587,
-            auth: {
-                user: process.env.SMTP_USER,
-                pass: process.env.SMTP_PASS
-            }
+const router = express.Router();
+
+// At most 5 code requests per IP address every 15 minutes, and one per email
+// address per minute, so the site can't be used to flood inboxes.
+router.get("/getotp", rateLimit("getotp", 5, 15 * 60), async (req, res) => {
+    const email = String(req.query.email || "").trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) {
+        return res.json({ error: "Please enter a valid email address." });
+    }
+
+    try {
+        if (await isRateLimited(`getotp-email:${email}`, 1, 60)) {
+            return res.json({ error: "A code was just sent. Please wait a minute before asking again." });
+        }
+
+        const OTP = crypto.randomInt(0, 1000000).toString().padStart(6, "0");
+
+        await sendMail({
+            to: email,
+            subject: "Here's the otp you requested",
+            text: `Your ICMR verification code is ${OTP}. It expires in 3 minutes. If you did not request it, please ignore this email.`,
+            html: `<h1>${OTP}</h1><p>This code expires in 3 minutes.</p><p>If you did not request it, please ignore this email.</p>`,
         });
 
-
-        async function main() {
-            // const src = ""
-            const info = await transporter.sendMail({
-                from: process.env.EMAIL_FROM || `ICMR <${process.env.SMTP_USER}>`, // sender address
-                to: `${req.query.email}`, // list of receivers
-                subject: "Here's the otp you requested", // Subject line
-                html: `<h1>${OTP}</h1><br/> <br/> <p>If you did not request it kindly ignore.</>`, // html body
-            });
-
-            // console.log("Message sent: %s", info.messageId);
-
-        }
-        main().then((result) => {
-            Otp.findOneAndDelete({ email: req.query.email }).then((response) => {
-                if (response) {           // if response then it means some data was already present with this eamil hence deleted it 
-                    const otp = new Otp({         // creating new data as old data got deleted.
-                        email: req.query.email,
-                        otp: OTP
-                    })
-                    otp.save().then((response) => {
-                        // console.log("response");
-                        res.json({
-                            success: "otp sent successfully"
-                        })
-                    }).catch((err) => {
-                        // console.log(err);
-                        res.json({
-                            error: "Error occurred in sending OTP"
-                        })
-
-                    })
-                } else {                          // this means no data was present with this email 
-                    const otp = new Otp({          // hence, create new data
-                        email: req.query.email,
-                        otp: OTP
-                    })
-                    otp.save().then((response) => {
-                        res.json({
-                            success: "otp sent successfully"
-                        })
-                        console.log("response");
-                    }).catch((err) => {
-                        res.json({
-                            error: "Error occurred in sending OTP"
-                        })
-                        console.log(err);
-                    })
-                }
-            }).catch((err) => {
-                console.log(err);
-            })
-        }).catch((err) => {
-            console.error("Failed to send OTP email:", err);
-            res.json({
-                error: "Could not send the OTP email. Please try again later."
-            })
-        })
+        await Otp.deleteMany({ email });
+        await Otp.create({ email, otp: OTP });
+        res.json({ success: "otp sent successfully" });
+    } catch (err) {
+        console.error("Failed to send OTP email:", err);
+        res.json({ error: "Could not send the OTP email. Please try again later." });
     }
-    sendEmail().then(() => {
-        console.log("Done");
-    }).catch((err) => {
-        console.log(err);
-    })
-})
+});
 
 export default router;

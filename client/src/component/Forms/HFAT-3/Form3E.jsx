@@ -1,17 +1,16 @@
 import React, { useState } from 'react'
 import SidePanel from './SidePanelHFAT3';
 import Buttons from '../child-comp/Buttons';
-import Radio from '../child-comp/Radio';
 import E1 from "../Tables/E1.jsx"
 import E2 from "../Tables/E2.jsx"
 import Heading from '../../Heading/Heading.jsx';
 
-import { handleChange, turnOffbutton } from '../helpers';
+import { useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Checkbox from '../child-comp/Checkbox.jsx';
 
 function Form3E() {
-  turnOffbutton();
+  useTurnOffButton();
   var form3e = setLocalStorage("form3e",{H3E3 : []});
   const [form3E , setForm3E] = useState(JSON.parse(form3e));
 

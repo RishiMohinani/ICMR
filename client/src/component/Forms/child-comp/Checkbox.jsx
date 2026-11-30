@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
 function Checkbox({ CheckbobItems, name, h3, other, time, setFunction, StateValue, array }) {
+    // Answers saved by older versions of some forms stored this as text, not a list.
+    if (!Array.isArray(array)) {
+        array = array ? [array] : [];
+    }
     const [otherSpecify, setOtherSpecify] = useState("");
     const [otherSpecifyChecked, setOtherSpecifyChecked] = useState(false);
     const [error, setError] = useState("");
@@ -76,12 +80,11 @@ function Checkbox({ CheckbobItems, name, h3, other, time, setFunction, StateValu
     // useEffect to validate on mount and when StateValue changes
     useEffect(() => {
         if (!other && array.length === 0) {
-            for (var i = 0; i < CheckbobItems.length; i++) {
+            for (let i = 0; i < CheckbobItems.length; i++) {
                 array.push("");
             }
-            // console.log(array);
         } else if (other && array.length === 1) {
-            for (var i = 0; i < CheckbobItems.length; i++) {
+            for (let i = 0; i < CheckbobItems.length; i++) {
                 array.push("");
             }
         }

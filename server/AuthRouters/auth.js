@@ -16,19 +16,6 @@ router.use(["/google", "/auth/google/callback"], (req, res, next) => {
 router.get("/google", passport.authenticate("google", { scope: ["profile", "email"], session: false }));
 
 
-router.get("/login/success", (req, res) => {
-    console.log(req.user);
-    if (req.user) {
-        res.status(200).json({
-            user: req.user
-        })
-    } else {
-        res.status(403).json({
-            error: "You are not Autherized to access this resource"
-        })
-    }
-})
-
 router.get("/login/failed", (req, res) => {
     res.status(401).json({
         error: "Login failed!"
@@ -67,17 +54,10 @@ router.get("/auth/google/callback", (req, res, next) => {
 
 
 
-router.get("/logout",(req,res)=>{
-    console.log(req.logOut);
-    console.log(req.user);
-    req.logout(req.user,(err)=>{
-        if(err){
-            console.log(err);
-        }
-        console.log(req.user)
-        res.redirect(`${CLIENT_URL}`)
-    });
-})
+// Logging out just means the browser forgets its token; nothing is stored on the server.
+router.get("/logout", (req, res) => {
+    res.json({ success: "Logged out" });
+});
 
 
 export default router;

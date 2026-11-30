@@ -6,7 +6,7 @@ import SidePanel from './SidePanelHFAT1';
 import Buttons from '../child-comp/Buttons';
 import E1 from '../Tables/E1';
 import E2 from '../Tables/E2';
-import { turnOffbutton } from '../helpers';
+import { useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading';
 
@@ -18,7 +18,7 @@ function FormE() {
   const [formE, setFormE] = useState(JSON.parse(forme));
   const [formError, setFormError] = useState("");
 
-  turnOffbutton();
+  useTurnOffButton();
 
   const columns2 = [
     { key: 'Type', label: 'Type', type: 'text' },

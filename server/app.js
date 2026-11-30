@@ -2,7 +2,6 @@ import express from "express";
 import mongoose from "mongoose";
 import "dotenv/config";
 import cors from "cors";
-import session from "express-session";
 import passport from "passport";
 import router from "./AuthRouters/auth.js";
 import emailRouter from "./Routers/sendEmail.js";
@@ -13,6 +12,7 @@ import HFAT1ROUTER from "./Routers/HFAT-1.js";
 import HFAT3ROUTER from "./Routers/HFAT-3.js";
 import HFAT2ROUTER from "./Routers/HFAT-2.js";
 import AMBULANCEROUTER from "./Routers/Ambulance.js";
+import contactRouter from "./Routers/contact.js";
 const mongoURL = process.env.MONGO_URL || process.env.MONGODB_URI;
 const client = process.env.CLIENT_URL;
 
@@ -32,27 +32,13 @@ const dbReady = mongoose
 const app = express();
 app.enable("trust proxy");
 
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: true,
-    cookie: {
-      maxAge: 1000 * 60 * 2,
-      sameSite: "none",
-      secure: true,
-    },
-  })
-);
-
+// Login uses JWTs (no server sessions), so passport only runs the Google OAuth step.
 app.use(passport.initialize());
-app.use(passport.session());
 
 app.use(
   cors({
-    origin: [`${client}`, `${client}/sign-up`, `${client}/sign-in`],
+    origin: client,
     methods: "GET,POST,PUT,DELETE",
-    credentials: true,
   })
 );
 
@@ -70,6 +56,25 @@ app.use(HFAT1ROUTER);
 app.use(HFAT2ROUTER);
 app.use(HFAT3ROUTER);
 app.use(AMBULANCEROUTER);
+app.use(contactRouter);
+
+app.use((req, res) => {
+  res.status(404).json({ error: "Not found" });
+});
+
+// Turn body-parsing problems and unexpected crashes into JSON errors
+// instead of HTML pages or requests that never get a response.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "The request data is not valid." });
+  }
+  if (err.type === "entity.too.large") {
+    return res.status(413).json({ error: "The form is too large to submit." });
+  }
+  console.error("Unhandled error:", err);
+  res.status(500).json({ error: "Something went wrong. Please try again." });
+});
 
 app.get("/", (req, res) => {
   res.json({

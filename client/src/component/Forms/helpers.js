@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export const turnOffbutton = () => {
+export const useTurnOffButton = () => {
     useEffect(() => {
         const buttons = document.getElementById("nav-buttons");
         if (buttons)

@@ -3,7 +3,7 @@ import SidePanel from './SidePanelHFAT2';
 import Buttons from '../child-comp/Buttons';
 import Checkbox from '../child-comp/Checkbox';
 import setLocalStorage from '../setLocalStorage';
-import { turnOffbutton } from '../helpers';
+import { useTurnOffButton } from '../helpers';
 import Heading from '../../Heading/Heading.jsx';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -13,7 +13,7 @@ function Form2D() {
     AOS.init({ duration: 2000 });
   }, []);
 
-  turnOffbutton();
+  useTurnOffButton();
 
   var form2d = setLocalStorage("form2d", { H2D1: [] });
   const [form2D, setForm2D] = useState(JSON.parse(form2d));

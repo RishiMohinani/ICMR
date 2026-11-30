@@ -3,7 +3,7 @@ import SidePanel from './SidePanelHFAT1';
 import Buttons from '../child-comp/Buttons';
 import Checkbox from '../child-comp/Checkbox';
 import setLocalStorage from '../setLocalStorage';
-import { turnOffbutton } from '../helpers';
+import { useTurnOffButton } from '../helpers';
 import Heading from '../../Heading/Heading';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -13,7 +13,7 @@ function FormD2() {
         AOS.init({ duration: 2000 });
     }, []);
 
-    turnOffbutton();
+    useTurnOffButton();
 
     var formd1 = setLocalStorage("formd1", { H1D2: [""] });
 

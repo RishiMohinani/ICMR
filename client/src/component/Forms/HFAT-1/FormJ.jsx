@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import SidePanel from './SidePanelHFAT1';
-import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import LastButton from '../child-comp/LastButton';
 import Heading from '../../Heading/Heading.jsx';
@@ -14,7 +13,7 @@ function FormJ() {
     AOS.init({ duration: 2000 });
   }, []);
   
-  turnOffbutton();
+  useTurnOffButton();
   const formj = setLocalStorage("formj", { H1J1: "", H1J2: "" });
   const [formJ, setFormJ] = useState(JSON.parse(formj));
   const [errors, setErrors] = useState({});

@@ -3,7 +3,7 @@ import Checkbox from '../child-comp/Checkbox';
 import SidePanel from './SidePanelHFAT2';
 import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import I1 from "../Tables/I1.jsx";
 import setLocalStorage from '../setLocalStorage.js';
 import Heading from '../../Heading/Heading.jsx';
@@ -19,7 +19,7 @@ function Form2I() {
     const [form2I, setForm2I] = useState(JSON.parse(form2i));
     const [errors, setErrors] = useState({});
 
-    turnOffbutton();
+    useTurnOffButton();
 
     const columns = [
         { key: 'EmergencyCondition', label: 'Emergency Condition', type: 'text' },

@@ -3,7 +3,7 @@ import Checkbox from '../child-comp/Checkbox';
 import SidePanel from './SidePanelHFAT1';
 import Buttons from '../child-comp/Buttons';
 import I2 from "../Tables/I1.jsx";
-import { turnOffbutton } from '../helpers';
+import { useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
 import AOS from 'aos';
@@ -18,7 +18,7 @@ function FormI() {
   const [formI, setFormI] = useState(JSON.parse(formi));
   const [errors, setErrors] = useState({});
   
-  turnOffbutton();
+  useTurnOffButton();
 
   const validateForm = () => {
     const newErrors = {};

@@ -1,4 +1,3 @@
-import Navbar from '../Navbar/Navbar'
 import firstImg from "../../assets/InfoPageImages/trauma&burns.png"
 import secondImg from "../../assets/InfoPageImages/St-elevated.png"
 import thirdImg from "../../assets/InfoPageImages/stroke.png"

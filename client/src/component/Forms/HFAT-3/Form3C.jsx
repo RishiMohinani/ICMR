@@ -5,13 +5,13 @@ import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
 import InputField from '../child-comp/InputField';
 import C1 from '../Tables/C1.jsx'
-import { turnOffbutton, handleChange } from '../helpers';
+import { useTurnOffButton, handleChange } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
 
 
 function Form3C() {
-  turnOffbutton();
+  useTurnOffButton();
   var form3c = setLocalStorage("form3c", { H3C2: "", H3C3: [""], H3C4: "", H3C5: "" })
   const [form3C, setForm3C] = useState(JSON.parse(form3c))
 

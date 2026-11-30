@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import SidePanel from './SidePanelHFAT2';
-import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
 import LastButton from '../child-comp/LastButton.jsx';
@@ -18,7 +17,7 @@ function Form2J() {
     const [form2J, setForm2J] = useState(JSON.parse(form2j));
     const [errors, setErrors] = useState({});
 
-    turnOffbutton();
+    useTurnOffButton();
 
     const validateForm = () => {
         let errors = {};

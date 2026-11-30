@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import Checkbox from '../child-comp/Checkbox';
 import SidePanel from './SidePanelHFAT2';
 import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
 import InputField from '../child-comp/InputField';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
 import AOS from 'aos';
@@ -15,7 +14,7 @@ function Form2G() {
         AOS.init({ duration: 2000 });
     }, []);
 
-    turnOffbutton();
+    useTurnOffButton();
     var form2g = setLocalStorage("form2g", {
         H2G1: "", H2G2: "", H2G3: "", H2G4: "", H2G5: "", H2G6: ""
     });

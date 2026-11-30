@@ -1,12 +1,9 @@
 import SidePanel from './SidePanelCST.jsx';
-import Checkbox from '../child-comp/Checkbox.jsx';
-import Radio from '../child-comp/Radio.jsx';
-import { Link } from 'react-router-dom';
 import "../Form.css"
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import Buttons from '../child-comp/Buttons.jsx';
 import InputField from '../child-comp/InputField.jsx';
-import { turnOffbutton, handleChange } from '../helpers.js';
+import { useTurnOffButton, handleChange } from '../helpers.js';
 import setLocalStorage from '../setLocalStorage.js';
 import Heading from '../../Heading/Heading';
 import Table from '../child-comp/Table.jsx'
@@ -16,7 +13,7 @@ function FormA3() {
 
   const [formA3, setFormA3] = useState(JSON.parse(forma3))
 
-  turnOffbutton();
+  useTurnOffButton();
 
   return (
     <div>

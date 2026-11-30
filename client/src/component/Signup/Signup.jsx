@@ -2,12 +2,9 @@ import { useEffect, useState } from 'react';
 import './Signup.css';
 import SignUpImg from '../../assets/SignUp_Img.png';
 import Google from './Google';
-import Facebook from './Facebook';
-import Apple from './Apple';
 import { useUserInfo } from '../../contexts/User.jsx';
 import axios from 'axios';
 import { Navigate, Link } from 'react-router-dom';
-import Navbar from "../Navbar/Navbar.jsx"
 // import React, {useEffect} from 'react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
@@ -40,7 +37,6 @@ export default function SignUp() {
     const { user, setUser, loggedIn, setloggedIn } = useUserInfo();
 
     let handleSelectSite = (event) => {
-        console.log(event.target.value);
         setselectSite({
             siteName: event.target.value,
             status: true
@@ -67,6 +63,9 @@ export default function SignUp() {
         if (SignupData.Password !== SignupData.confirmPassword) {
             alert("Password & Confirm Password does not match");
 
+        } else if (SignupData.Password.length < 6) {
+            alert("Password must be at least 6 characters long");
+
         } else if (!selectSite.status) {
             alert("Select site first")
         } else {
@@ -86,15 +85,18 @@ export default function SignUp() {
                 }
                 console.log(response.data);
                 if (response.data.success) {
+                    localStorage.setItem("token", response.data.token);
                     setsignUp(true);
                     setUser(response.data.user)
                     setloggedIn(true)
                 }
 
-                localStorage.setItem("token", response.data.token);
-
             } catch (error) {
-                console.log(error);
+                alert(error.response?.data?.error || "Sign up failed. Please try again.");
+                if (error.response?.status === 400) {
+                    setgetOTP(false);
+                    setverifyOTP(false);
+                }
             }
             setSignupData({
                 Name: "",
@@ -113,13 +115,8 @@ export default function SignUp() {
                 return false;
             }
 
-            for (var i = 0; i < name.length; i++) {     // to check if name is alphabetic or not.
-                var charCode = name.charCodeAt(i);
-                if (!(charCode > 64 && charCode < 91) && !(charCode > 96 && charCode < 123)) {
-                    return false;
-                }
-            }
-            return true;
+            // Letters, plus spaces, dots, hyphens and apostrophes between them (e.g. "Rishi Mohinani").
+            return /^\p{L}+(?:[ .'-]+\p{L}+)*\.?$/u.test(name.trim());
         }
 
         function ValidateEmail(input) {
@@ -131,14 +128,14 @@ export default function SignUp() {
             }
         }
 
-        var ValidateEmail = ValidateEmail(SignupData.Username);
-        var ValidateName = ValidateName(SignupData.Name)
+        const isEmailValid = ValidateEmail(SignupData.Username);
+        const isNameValid = ValidateName(SignupData.Name)
 
 
-        if (!getOTP && ValidateEmail && ValidateName) {
+        if (!getOTP && isEmailValid && isNameValid) {
             console.log("clicked");
             try {
-                const response = await axios.get(`${url}/getotp?email=${SignupData.Username}`);
+                const response = await axios.get(`${url}/getotp?email=${encodeURIComponent(SignupData.Username)}`);
                 console.log(response.data);
                 if (response.data.success) {
                     alert("otp sent successfully")
@@ -147,12 +144,12 @@ export default function SignUp() {
                     alert(response.data.error)
                 }
             } catch (error) {
-                console.log(error);
+                alert(error.response?.data?.error || "Could not send the OTP. Please try again.");
             }
 
-        } else if (!ValidateEmail) {
+        } else if (!isEmailValid) {
             alert("Invalid email address!");
-        } else if (!ValidateName) {
+        } else if (!isNameValid) {
             alert("Invalid Name!");
         }
     })
@@ -164,17 +161,18 @@ export default function SignUp() {
     const submitOTP = async (event) => {
         event.preventDefault();
         try {
-            const response = await axios.post(`${url}/submitotp?otp=${otp}&email=${SignupData.Username}`);
+            const response = await axios.post(`${url}/submitotp?otp=${encodeURIComponent(otp)}&email=${encodeURIComponent(SignupData.Username)}`);
             if (response.data.success) {
                 setverifyOTP(true)
                 alert(response.data.success)
             } else if (response.data.error) {
                 setverifyOTP(false);
-                setgetOTP(false)
+                // A wrong code can be retried; an expired or locked one needs a new OTP.
+                if (response.data.error !== "OTP did not match") setgetOTP(false);
                 alert(response.data.error)
             }
         } catch (error) {
-            console.log(error);
+            alert(error.response?.data?.error || "Could not verify the OTP. Please try again.");
         }
 
     }
@@ -194,8 +192,6 @@ export default function SignUp() {
 
                         <div className='oauth-div'>
                             <Google setsignUp={setsignUp} signUp={signUp} />
-                            <Facebook />
-                            <Apple />
                         </div>
 
 
@@ -310,12 +306,13 @@ export default function SignUp() {
                                         <label className='site-label' htmlFor='cities'>Select site</label>
                                     </div>
                                     <div>
-                                        <select onClick={handleSelectSite} name="cities" id="cities">
+                                        <select onChange={handleSelectSite} value={selectSite.siteName} name="cities" id="cities">
+                                            <option value="" disabled>Select your site</option>
                                             <option value="Ludhiana, Punjab">Ludhiana, Punjab</option>
                                             <option value="Vadodara, Gujarat">Vadodara, Gujarat</option>
                                             <option value="Vidisha, Madhya Pradesh">Vidisha, Madhya Pradesh</option>
-                                            <option value="Puri, Orissa">Puri, Orissa</option>
-                                            <option value="Puducherry, Tamil Nadu">Puducherry, Tamil Nadu</option>
+                                            <option value="Puri, Odisha">Puri, Odisha</option>
+                                            <option value="Puducherry">Puducherry</option>
                                         </select>
                                     </div>
                                 </div>

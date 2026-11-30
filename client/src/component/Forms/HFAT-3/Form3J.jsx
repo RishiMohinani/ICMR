@@ -1,14 +1,13 @@
 import React, { useState } from 'react'
 import SidePanel from './SidePanelHFAT3';
-import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
 import LastButton from '../child-comp/LastButton.jsx';
 
 function Form3J() {
-  turnOffbutton();
+  useTurnOffButton();
   var form3j = setLocalStorage("form3j",
     { H3J1: "", H3J2: "" })
 

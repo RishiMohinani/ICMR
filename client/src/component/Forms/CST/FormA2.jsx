@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { handleChange, turnOffbutton } from '../helpers'
+import { handleChange, useTurnOffButton } from '../helpers'
 import SidePanel from './SidePanelCST.jsx';
 import DropDown from '../child-comp/DropDown';
 import Radio from "../child-comp/Radio.jsx"
@@ -13,7 +13,7 @@ import LocationButton from '../child-comp/Location.jsx';
 function FormA2() {
     var forma2 = setLocalStorage("forma2", { AB1: "", AB2: "", AB3: "", AB4: "", AB5: "", AB6: "" })
     const [formA2, setFormA2] = useState(JSON.parse(forma2))
-    turnOffbutton();
+    useTurnOffButton();
 
     return (
         <div>

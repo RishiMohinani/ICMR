@@ -7,7 +7,7 @@ import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
 import InputField from '../child-comp/InputField';
 import C1 from '../Tables/C1.jsx';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from "../setLocalStorage.js";
 import Heading from '../../Heading/Heading.jsx';
 
@@ -33,7 +33,7 @@ function FormC() {
     }
   },[formC.C3])
 
-  turnOffbutton();
+  useTurnOffButton();
 
   const columns = [
     { key: 'Manpower', label: 'Manpower', type: 'text' },

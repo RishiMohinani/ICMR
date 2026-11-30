@@ -5,7 +5,7 @@ import Buttons from '../child-comp/Buttons';
 import E1 from '../Tables/E1';
 import E2 from '../Tables/E2';
 import setLocalStorage from '../setLocalStorage';
-import { turnOffbutton } from '../helpers';
+import { useTurnOffButton } from '../helpers';
 import Heading from '../../Heading/Heading.jsx';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -19,7 +19,7 @@ function Form2E() {
     const [form2E, setForm2E] = useState(JSON.parse(form2e));
     const [formError, setFormError] = useState("");
 
-    turnOffbutton();
+    useTurnOffButton();
 
     const columns2 = [
         { key: 'Type', label: 'Type', type: 'text' },

@@ -1,17 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import Checkbox from '../child-comp/Checkbox';
 import SidePanel from './SidePanelHFAT3';
 import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
 import InputField from '../child-comp/InputField';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
 import LocationButton from '../child-comp/Location.jsx';
 import DropDown from "../child-comp/DropDown.jsx"
 import { GJBRC_DH, MPBHS_DH, ORPUR_DH, PBLDH_DH, PYPDY_DH } from '../BlockItem/blockList.js';
 function Form3A() {
-  turnOffbutton();
+  useTurnOffButton();
 
   var form3a = setLocalStorage("form3a", {
     H3A1: "",

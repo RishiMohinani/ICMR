@@ -4,11 +4,11 @@ import Buttons from '../child-comp/Buttons';
 import setLocalStorage from '../setLocalStorage';
 import Checkbox from '../child-comp/Checkbox';
 import Heading from '../../Heading/Heading.jsx';
-import { turnOffbutton } from '../helpers.js';
+import { useTurnOffButton } from '../helpers.js';
 
 
 function FormD2() {
-    turnOffbutton();
+    useTurnOffButton();
     var form3d2 = setLocalStorage("form3d2", { H3D2: [] });
     const [form3D2, setForm3D2] = useState(JSON.parse(form3d2));
 

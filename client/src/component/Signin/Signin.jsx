@@ -3,15 +3,12 @@ import './Signin.css'
 import SignIn_Img from '../../assets/SignIn_Img.png'
 import { Link, Navigate } from 'react-router-dom'
 import GoogleSI from './GoogleSI'
-import AppleSI from "./AppleSI"
-import FacebookSI from './FacebookSI'
 import { useUserInfo } from '../../contexts/User'
 import axios from 'axios'
 import { Loader } from 'lucide-react'
 import React, {useEffect} from 'react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
-import Navbar from '../Navbar/Navbar'
 const url = import.meta.env.VITE_SERVER;
 
 export default function SignIn() {
@@ -47,9 +44,9 @@ export default function SignIn() {
             }
         }
 
-        var ValidateEmail = ValidateEmail(SigninData.Email);
+        const isEmailValid = ValidateEmail(SigninData.Email);
 
-        if (ValidateEmail) {
+        if (isEmailValid) {
             try {
                 const { data } = await axios.get(`${url}/signin`, {
                     headers: {
@@ -68,12 +65,12 @@ export default function SignIn() {
                     Password: "",
                 })
             } catch (error) {
-                alert(error.response.data.error);
+                alert(error.response?.data?.error || "Sign in failed. Please check your connection and try again.");
             }
             finally {
                 setLoader(false);
             }
-        } else if (!ValidateEmail) {
+        } else {
             alert("Invalid Email!")
             setLoader(false)
         }
@@ -157,8 +154,6 @@ export default function SignIn() {
                         <div className='parent-o-auth'>
                             <div className='o-auth-icons'>
                                 <GoogleSI />
-                                <FacebookSI />
-                                <AppleSI />
                             </div>
                         </div>
                     </form>

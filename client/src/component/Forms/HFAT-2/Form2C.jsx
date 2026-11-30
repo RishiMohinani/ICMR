@@ -6,7 +6,7 @@ import Radio from '../child-comp/Radio';
 import InputField from '../child-comp/InputField';
 import C1 from '../Tables/C1';
 import setLocalStorage from '../setLocalStorage';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import Heading from '../../Heading/Heading.jsx';
 import AOS from 'aos'
 import 'aos/dist/aos.css'
@@ -17,7 +17,7 @@ function Form2C() {
     AOS.init({ duration: 2000 })
   }, [])
 
-  turnOffbutton();
+  useTurnOffButton();
 
   var form2c = setLocalStorage("form2c", { H2C2: "", H2C3: [""], H2C4: "", H2C5: "" });
   const [form2C, setForm2C] = useState(JSON.parse(form2c));

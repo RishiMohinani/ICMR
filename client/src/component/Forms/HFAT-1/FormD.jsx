@@ -4,7 +4,7 @@ import Buttons from '../child-comp/Buttons';
 import Checkbox from '../child-comp/Checkbox';
 import { useState } from 'react';
 import setLocalStorage from '../setLocalStorage';
-import { turnOffbutton } from '../helpers';
+import { useTurnOffButton } from '../helpers';
 import Heading from '../../Heading/Heading';
 import AOS from 'aos'
 import 'aos/dist/aos.css'
@@ -14,7 +14,7 @@ function FormD() {
   useEffect(()=> {
     AOS.init({duration:2000})
 }, []);
-  turnOffbutton();
+  useTurnOffButton();
 
   var formd = setLocalStorage("formd",
    {H1D1:[]})

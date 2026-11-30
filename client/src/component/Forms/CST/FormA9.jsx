@@ -1,15 +1,12 @@
 import SidePanel from './SidePanelCST.jsx';
-import Checkbox from '../child-comp/Checkbox.jsx';
 import Radio from '../child-comp/Radio.jsx';
-import { Link } from 'react-router-dom';
 import "../Form.css"
 import React, { useEffect, useState } from 'react'
 import Buttons from '../child-comp/Buttons.jsx';
 import InputField from '../child-comp/InputField.jsx';
-import { turnOffbutton, handleChange } from '../helpers.js';
+import { useTurnOffButton, handleChange } from '../helpers.js';
 import setLocalStorage from '../setLocalStorage.js';
 import Heading from '../../Heading/Heading';
-import Table from '../child-comp/Table.jsx'
 import DropDown from '../child-comp/DropDown.jsx';
 
 
@@ -27,7 +24,7 @@ function FormA9() {
   }, [formA3])
 
 
-  turnOffbutton();
+  useTurnOffButton();
   return (
     <div>
       <Heading h2="Community Survey Tool"></Heading>

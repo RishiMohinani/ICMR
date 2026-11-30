@@ -6,10 +6,8 @@ import thirdLogo from "../../assets/thirdLogo.png"
 import fourthLogo from "../../assets/fourthLogo.png"
 import fifthLogo from "../../assets/fifthLogo.png"
 import { useUserInfo } from '../../contexts/User';
-import { Link, NavLink } from 'react-router-dom';
-const VITE_SERVER = import.meta.env.VITE_SERVER;
-import axios from "axios"
-import { useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import FillFormMenu from './FillFormMenu';
 
 export default function Navbar() {
@@ -20,15 +18,27 @@ export default function Navbar() {
         setMenuState(!menuState)
     }
 
-    const { user, loggedIn } = useUserInfo();
+    const { setUser, loggedIn, setloggedIn } = useUserInfo();
+    const navigate = useNavigate();
+    const location = useLocation();
 
-    const handleLogOut = async () => {
-        localStorage.setItem("token", null);
-        try {
-            const response = await axios.get(`${VITE_SERVER}/logout`)
-            console.log(response);
-        } catch (error) {
-            console.log(error);
+    // Login is just a token in the browser, so logging out means forgetting it.
+    const handleLogOut = () => {
+        localStorage.removeItem("token");
+        setUser({});
+        setloggedIn(false);
+        setMenuState(false);
+        navigate("/");
+    }
+
+    // Jump to a section of the home page, going to the home page first if needed.
+    const scrollToSection = (id) => {
+        const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (location.pathname === "/") {
+            scroll();
+        } else {
+            navigate("/");
+            setTimeout(scroll, 300);
         }
     }
 
@@ -37,43 +47,41 @@ export default function Navbar() {
             <div id='navigation' style={loggedIn ? { boxShadow: "rgba(100, 100, 111, 0.2) 0px 7px 29px 0px" } : { boxShadow: 'none' }} className='navbar'>
 
                 <div className='ICMRLogo  nav-img'>
-                    <Link to="/"><img src={ICMRLogo}></img></Link>
+                    <Link to="/"><img src={ICMRLogo} alt="ICMR logo" /></Link>
                 </div>
 
                 <div className='secondLogo nav-img'>
-                    <img src={secondLogo}></img>
+                    <img src={secondLogo} alt="JIPMER logo" />
                 </div>
 
                 <div className='secondLogo nav-img'>
-                    <img src={thirdLogo}></img>
+                    <img src={thirdLogo} alt="Partner institute logo" />
                 </div>
 
                 <div className='secondLogo nav-img'>
-                    <img src={fourthLogo}></img>
+                    <img src={fourthLogo} alt="CMC Ludhiana logo" />
                 </div>
 
                 <div className='secondLogo nav-img'>
-                    <img src={fifthLogo}></img>
+                    <img src={fifthLogo} alt="Partner institute logo" />
                 </div>
 
                 <div className={'PUIcon nav-img'}>
-                    <img src={PUIcon} className='ICMRIcon'></img>
+                    <img src={PUIcon} className='ICMRIcon' alt="Parul University logo" />
                 </div>
 
             </div>
             {loggedIn && <> 
              <div id='nav-buttons' className='buttons-grid' data-aos="fade-down">
                 <div className='nav-btn'>
-                <button id='but'><p>Aim</p></button>
-                <button><p>Objective</p></button>
-                <button><p>Outcome</p></button>
-                <button><p>Methodology</p></button>
-                <button><p>Facilities</p></button>
-                <button><p>Workflow</p></button>
+                <button id='but' onClick={() => scrollToSection("aim-section")}><p>Aim</p></button>
+                <button onClick={() => scrollToSection("objective-section")}><p>Objective</p></button>
+                <button onClick={() => scrollToSection("outcome-section")}><p>Outcome</p></button>
+                <button onClick={() => scrollToSection("goal-section")}><p>Goals</p></button>
                 <button onClick={handleClick}><p>Data Collection</p></button>
                 </div>
                 <div>
-                <button className='logout'><p>Logout</p></button>
+                <button className='logout' onClick={handleLogOut}><p>Logout</p></button>
                 </div>
             </div>
 
@@ -83,7 +91,6 @@ export default function Navbar() {
             </>
 
             }
-            {/* <button onClick={handleLogOut}>logout</button> */}
         </>
     )
 }

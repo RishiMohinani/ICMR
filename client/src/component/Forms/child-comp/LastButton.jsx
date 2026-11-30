@@ -23,29 +23,12 @@ function LastButton({ prev, formName, formData, MainForm, validateForm }) {
     }
     localStorage.setItem(formName, JSON.stringify(formData));
 
-    if (MainForm == "HFAT-1") {
-      var completeform = localStorage.getItem("CompleteForm");
+    // Which answer says an ambulance form follows this facility form.
+    const ambulanceField = { "HFAT-1": "B14", "HFAT-2": "H2B9", "HFAT-3": "H3B9" }[MainForm];
+    if (ambulanceField) {
+      const completeform = JSON.parse(localStorage.getItem("CompleteForm"));
       setPopUp(true);
-      setIfAmbulance(JSON.parse(completeform).B14);
-      JSON.parse(completeform).B14 === "Yes"
-        ? setIfAmbulance(true)
-        : setIfAmbulance(false);
-    }
-
-    if (MainForm == "HFAT-2") {
-      var completeform = localStorage.getItem("CompleteForm");
-      setPopUp(true);
-      JSON.parse(completeform).H2B9 === "Yes"
-        ? setIfAmbulance(true)
-        : setIfAmbulance(false);
-    }
-
-    if (MainForm == "HFAT-3") {
-      var completeform = localStorage.getItem("CompleteForm");
-      setPopUp(true);
-      JSON.parse(completeform).H3B9 === "Yes"
-        ? setIfAmbulance(true)
-        : setIfAmbulance(false);
+      setIfAmbulance(completeform?.[ambulanceField] === "Yes");
     }
 
     if (MainForm == "AMBULANCE") {

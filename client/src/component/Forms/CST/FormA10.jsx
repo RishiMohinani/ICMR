@@ -1,5 +1,5 @@
 import React, { useState , useEffect } from 'react'
-import { handleChange, turnOffbutton } from '../helpers'
+import { handleChange, useTurnOffButton } from '../helpers'
 import SidePanel from './SidePanelCST.jsx';
 import DropDown from '../child-comp/DropDown';
 import Radio from "../child-comp/Radio.jsx"
@@ -22,7 +22,7 @@ function FormA10() {
         }
     }, [formA3.AC10_1])
 
-    turnOffbutton();
+    useTurnOffButton();
     return (
         <div>
             <Heading h2="Community Survey Tool"></Heading>

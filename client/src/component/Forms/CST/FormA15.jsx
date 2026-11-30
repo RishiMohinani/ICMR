@@ -1,22 +1,17 @@
 import SidePanel from './SidePanelCST.jsx';
-import Checkbox from '../child-comp/Checkbox.jsx';
 import Radio from '../child-comp/Radio.jsx';
-import { Link } from 'react-router-dom';
 import "../Form.css"
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import Buttons from '../child-comp/Buttons.jsx';
 import InputField from '../child-comp/InputField.jsx';
-import { turnOffbutton, handleChange } from '../helpers.js';
+import { useTurnOffButton, handleChange } from '../helpers.js';
 import setLocalStorage from '../setLocalStorage.js';
 import Heading from '../../Heading/Heading';
-import Table from '../child-comp/Table.jsx'
-import DropDown from '../child-comp/DropDown.jsx';
-import Table1 from '../child-comp/Table1.jsx';
 
 function FormA15() {
   var forma15 = setLocalStorage("forma15", { AC15_1: "", AC15_2 : "" , AC15_4 : ""})
   const [formA15, setFormA15] = useState(JSON.parse(forma15))
-  turnOffbutton();
+  useTurnOffButton();
   return (
     <div>
       <Heading h2="Community Survey Tool"></Heading>

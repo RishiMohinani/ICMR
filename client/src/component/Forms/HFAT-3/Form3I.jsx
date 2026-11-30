@@ -3,8 +3,7 @@ import Checkbox from '../child-comp/Checkbox';
 import SidePanel from './SidePanelHFAT3';
 import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
-import InputField from '../child-comp/InputField';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import I1 from '../Tables/I1.jsx'
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
@@ -12,7 +11,7 @@ import Heading from '../../Heading/Heading.jsx';
 function Form3I() {
   var form3i = setLocalStorage("form3i", { H3I1: [""], H3I2: [""], H3I4: "" });
   const [form3I, setForm3I] = useState(JSON.parse(form3i));
-  turnOffbutton();
+  useTurnOffButton();
   const columns = [
     { key: 'EmergencyCondition', label: 'Emergency Condition', type: 'text' },
     { key: 'SOP', label: 'Have Specific SOP/STW', type: 'radio', options: ['Yes', 'No'] },

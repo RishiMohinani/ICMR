@@ -1,13 +1,13 @@
 import MapImg from "../../assets/Map.png"
-import Navbar from "../Navbar/Navbar"
+import PublicNav from "../PublicNav/PublicNav"
 import './Map.css'
 export default function Map() {
     document.title="Project sites"
     return (
         <>
-            {/* <Navbar /> */}
+            <PublicNav />
             <div className="map_main">
-                <img src={MapImg} alt="MapImg" />
+                <img src={MapImg} alt="Map of India showing the project sites: Ludhiana, Vidisha, Vadodara, Puri and Puducherry" />
             </div>
         </>
     )

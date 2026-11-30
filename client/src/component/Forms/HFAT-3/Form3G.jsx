@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import Checkbox from '../child-comp/Checkbox';
 import SidePanel from './SidePanelHFAT3';
 import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
 import InputField from '../child-comp/InputField';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading.jsx';
 function Form3G() {
-  turnOffbutton();
+  useTurnOffButton();
   var form3g = setLocalStorage("form3g",
     { H3G1: "", H3G2: "", H3G3: "", H3G4: "", H3G5: "", H3G6: "" })
 

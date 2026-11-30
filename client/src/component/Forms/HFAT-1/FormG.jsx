@@ -5,7 +5,7 @@ import SidePanel from './SidePanelHFAT1';
 import Buttons from '../child-comp/Buttons';
 import Radio from '../child-comp/Radio';
 import InputField from '../child-comp/InputField';
-import { handleChange, turnOffbutton } from '../helpers';
+import { handleChange, useTurnOffButton } from '../helpers';
 import setLocalStorage from '../setLocalStorage';
 import Heading from '../../Heading/Heading';
 
@@ -42,7 +42,7 @@ function FormG() {
     }
   }, [formG.H1G1, formG.H1G3])
 
-  turnOffbutton();
+  useTurnOffButton();
 
   const validateForm = () => {
     const newErrors = {};
