@@ -72,7 +72,6 @@ const url = import.meta.env.VITE_SERVER;
 function App() {
   document.title = "ICMR"
   const { user, setUser, loggedIn, setloggedIn } = useUserInfo();
-  console.log(user);
 
   const getUser = async () => {
     // Google login redirects back with the token in the URL fragment (#token=...).
@@ -82,25 +81,15 @@ function App() {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }
 
+    // Email/password and Google login both store a JWT in localStorage.
+    const token = localStorage.getItem("token");
+    if (!token || token === "null") return;
     try {
-      const { data } = await axios.get(`${url}/login/success`,
-        { withCredentials: true }
-      );
-      setUser(data.user._json);
+      const { data } = await axios.get(`${url}/localauth?token=${encodeURIComponent(token)}`);
+      setUser(data.user);
       setloggedIn(true)
     } catch (error) {
-      console.log(error.response);
-
-      try {
-        const token = localStorage.getItem("token");
-        const { data } = await axios.get(`${url}/localauth?token=${token}`);
-        // console.log(data);
-        setUser(data.user);
-        setloggedIn(true)
-      } catch (error) {
-        console.log(error.response);
-      }
-
+      localStorage.removeItem("token");
     }
   }
 

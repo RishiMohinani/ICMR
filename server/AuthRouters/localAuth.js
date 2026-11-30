@@ -76,7 +76,15 @@ router.get("/localauth", (req, res) => {
                     user: result,
                     success: "you are authorised!"
                 })
+            } else {
+                res.status(401).json({
+                    error: "you are not authorised"
+                })
             }
+        }).catch(() => {
+            res.status(500).json({
+                error: "Could not check your login. Try again."
+            })
         })
     } catch (err) {
         res.status(401).json({
