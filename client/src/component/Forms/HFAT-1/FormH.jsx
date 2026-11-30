@@ -17,7 +17,6 @@ function FormH() {
 
   const [formH, setFormH] = useState(JSON.parse(formh));
   const [errors, setErrors] = useState({});
-  console.log(formH.H1H4);
 
   useEffect(() => {
     AOS.init({ duration: 2000 })

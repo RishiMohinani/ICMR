@@ -23,7 +23,6 @@ export default function SignUp() {
         document.getElementById("navigation").style.top = "0";
         document.getElementById("navigation").style.backgroundColor = "white";
     })
-    document.title = "Sign Up ICMR"
 
 
     const [getOTP, setgetOTP] = useState(false);
@@ -81,7 +80,6 @@ export default function SignUp() {
                     setgetOTP(false);
                     setverifyOTP(false)
                 }
-                console.log(response.data);
                 if (response.data.success) {
                     localStorage.setItem("token", response.data.token);
                     setsignUp(true);
@@ -131,10 +129,8 @@ export default function SignUp() {
 
 
         if (!getOTP && isEmailValid && isNameValid) {
-            console.log("clicked");
             try {
                 const response = await axios.get(`${url}/getotp?email=${encodeURIComponent(SignupData.Username)}`);
-                console.log(response.data);
                 if (response.data.success) {
                     alert("otp sent successfully")
                     setgetOTP(true);

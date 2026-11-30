@@ -70,7 +70,6 @@ function FormF() {
   const handleNext = () => {
     if (validateForm()) {
       // Proceed to next page logic here
-      console.log("Form is valid, proceed to next page");
       // Implement navigation logic here
     } else {
       // Display errors or prevent navigation

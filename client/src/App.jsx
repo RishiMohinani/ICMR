@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import Navbar from './component/Navbar/Navbar'
 import axios from "axios"
 import FirstPage from './component/FirstPage/FirstPage'
@@ -10,7 +11,7 @@ import Map from './component/Map/Map.jsx'
 import { Routes, Route } from "react-router-dom";
 import SignIn from './component/Signin/Signin.jsx'
 import SignUp from './component/Signup/Signup.jsx'
-import Protected from './component/Protected/Protected.jsx'
+import ForgotPassword from './component/ForgotPassword/ForgotPassword.jsx'
 import FormF from './component/Forms/HFAT-1/FormF.jsx'
 import FormG from './component/Forms/HFAT-1/FormG.jsx'
 import FormH from './component/Forms/HFAT-1/FormH.jsx'
@@ -68,9 +69,26 @@ import FormB19 from './component/Forms/CST/FormB19.jsx'
 
 const url = import.meta.env.VITE_SERVER;
 
+const PAGE_TITLES = {
+  "/": "ICMR Emergency Care Study",
+  "/aboutus": "About the Project - ICMR",
+  "/project-sites": "Project Sites - ICMR",
+  "/contact-us": "Contact Us - ICMR",
+  "/sign-in": "Sign In - ICMR",
+  "/sign-up": "Sign Up - ICMR",
+  "/forgot-password": "Reset Password - ICMR",
+};
+
 
 function App() {
-  document.title = "ICMR"
+  const location = useLocation();
+
+  // One title per page, so browser tabs and history are easy to tell apart.
+  // Survey form pages use the section heading shown at the top of the form.
+  useEffect(() => {
+    const section = document.querySelector('.formhdr h3')?.textContent.trim();
+    document.title = PAGE_TITLES[location.pathname] || (section ? `${section} - ICMR` : "ICMR");
+  }, [location.pathname]);
   const { user, setUser, loggedIn, setloggedIn } = useUserInfo();
 
   const getUser = async () => {
@@ -107,7 +125,7 @@ function App() {
         <Route path='/' element={!loggedIn ? <FirstPage /> : <HomePage />} />
         <Route path='/sign-in' element={<SignIn />} />
         <Route path='/sign-up' element={<SignUp />} />
-        <Route path='/protected' element={loggedIn ? <Protected /> : <SignIn />} />
+        <Route path='/forgot-password' element={<ForgotPassword />} />
         <Route path="/aboutus" element={<InformationPage />} />
         <Route path='/project-sites' element={<Map />} />
         <Route path='/contact-us' element={<ContactUs />} />

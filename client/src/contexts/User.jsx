@@ -4,7 +4,6 @@ const userContext = createContext(null);
 
 export function useUserInfo() {
     const userInfo = useContext(userContext);
-    console.log(userInfo);
     return userInfo;
 }
 

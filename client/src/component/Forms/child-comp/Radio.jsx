@@ -13,7 +13,6 @@ export default function Radio({ CheckbobItems, name, h3, onClick, byDefault, oth
         document.getElementById(`${event.target.value}otherInput`).disabled = false;
 
         if (document.getElementById(`${event.target.value}${name}otherInput`)) {
-            console.log(`${event.target.value}${name}otherInput`);
             document.getElementById(`${event.target.value}${name}otherInput`).disabled = false;
         }
 

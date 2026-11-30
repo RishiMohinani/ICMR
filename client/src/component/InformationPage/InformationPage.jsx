@@ -8,10 +8,8 @@ import './InformationPage.css'
 import { useState } from 'react'
 
 export default function InformationPage() {
-    document.title = "About Project"
     const [src, setSrc] = useState(firstImg)
     function handleClick(event) {
-        console.log(event.target.classList[0]);
         document.querySelector(`.${event.target.classList[0]}`).classList.add("active")
 
         const arr = document.querySelectorAll(`h3`);
@@ -74,7 +72,7 @@ export default function InformationPage() {
                     </div>
                 </div>
                 <div className='img-section'>
-                    <img src={src} />
+                    <img src={src} alt="Illustration for the selected emergency type" />
                 </div>
             </section>
         </>

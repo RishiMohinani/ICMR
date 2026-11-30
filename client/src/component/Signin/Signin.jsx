@@ -60,7 +60,6 @@ export default function SignIn() {
                     username: SigninData.Email,
                     password: SigninData.Password
                 })
-                console.log(data);
                 setUser(data.user);
                 setloggedIn(true);
                 setsignIn(true);
@@ -81,7 +80,6 @@ export default function SignIn() {
             setLoader(false)
         }
     })
-    document.title="Sign In ICMR"
     return (
         <>
             {/* <Navbar /> */}
@@ -127,14 +125,8 @@ export default function SignIn() {
                         </div>
 
 
-                        <div className='remember-me'>
-                            <div className='radio-btn'>
-                                <input type='radio'></input>
-                                <p>Remember me</p>
-                            </div>
-                            <div>
-                                <p><Link to="#">Forget password?</Link></p>
-                            </div>
+                        <div className='remember-me' style={{ justifyContent: "flex-end" }}>
+                            <p><Link to="/forgot-password">Forgot password?</Link></p>
                         </div>
 
                     {/* {loader ? ( <Loa)} */}

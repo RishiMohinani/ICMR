@@ -118,6 +118,48 @@ router.post(
 );
 
 
+// Forgotten password: the user asks for an email code (GET /getotp), then sends
+// the code with a new password here. Same 5-guess limit as sign-up codes.
+router.post("/reset-password", json, rateLimit("reset-password", 10, 15 * 60), async (req, res) => {
+    const username = str(req.body?.username).trim().toLowerCase();
+    const otp = str(req.body?.otp).trim();
+    const password = str(req.body?.password);
+
+    if (password.length < MIN_PASSWORD || password.length > MAX_PASSWORD) {
+        return res.status(400).json({ error: `Password must be at least ${MIN_PASSWORD} characters long.` });
+    }
+
+    try {
+        const record = await Otp.findOne({ email: username, verified: false });
+        if (!record) {
+            return res.status(400).json({ error: "The code has expired. Please request a new one." });
+        }
+        if (record.attempts >= 5) {
+            await Otp.deleteOne({ _id: record._id });
+            return res.status(400).json({ error: "Too many wrong attempts. Please request a new code." });
+        }
+        if (record.otp !== otp) {
+            await Otp.updateOne({ _id: record._id }, { $inc: { attempts: 1 } });
+            return res.status(400).json({ error: "The code is wrong." });
+        }
+
+        const user = await User.findOne({ username: { $in: [username, str(req.body?.username).trim()] } });
+        if (!user) {
+            await Otp.deleteMany({ email: username });
+            return res.status(400).json({ error: "There is no account with this email. Please sign up instead." });
+        }
+
+        user.password = await bcrypt.hash(password, 12);
+        await user.save();
+        await Otp.deleteMany({ email: username });
+        res.json({ success: "Your password has been changed. Please sign in." });
+    } catch (err) {
+        console.error("Password reset failed:", err);
+        res.status(500).json({ error: "Could not reset the password. Please try again." });
+    }
+});
+
+
 // Deletes the signed-in user's own account. Needs the login token and, for
 // email/password accounts, the password too, so a leaked token alone can't do it.
 router.delete("/account", json, rateLimit("delete-account", 10, 15 * 60), requireAuth, async (req, res) => {

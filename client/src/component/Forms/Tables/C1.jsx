@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 
 const C1 = ({ columns, initialRows, tableName }) => {
     const [rows, setRows] = useState(initialRows);
-    console.log(rows);
     const [columnOptions, setColumnOptions] = useState(
         columns.reduce((acc, col) => {
             if (col.type === 'radio' || col.type === 'checkbox') {

@@ -10,7 +10,6 @@ import Heading from '../../Heading/Heading';
 import ShortUniqueId from "short-unique-id"
 
 const uid = new ShortUniqueId({ length: 10 });
-console.log(uid.rnd());
 
 function FormA1() {
   var forma1 = setLocalStorage("forma1", { AA1: "", AA2: "", AA3: "", AA4: "" })

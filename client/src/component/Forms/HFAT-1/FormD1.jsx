@@ -21,8 +21,6 @@ function FormD2() {
     const [formError, setFormError] = useState("");
 
     const validateForm = () => {
-        console.log("Hello");
-        console.log(formD1.H1D2.filter(item => item !== "").length === 0);
         if (formD1.H1D2.filter(item => item !== "").length === 0) {
             setFormError("Select at least one equipment option");
             return false;
@@ -32,10 +30,8 @@ function FormD2() {
     };
 
     const handleNext = () => {
-        console.log("Hello");
         if (validateForm()) {
             // Proceed to next page logic here
-            console.log("Form is valid, proceed to next page");
             // Implement navigation logic here
             // For example, you can use a router to navigate to the next page
         } else {

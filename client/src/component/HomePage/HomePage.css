@@ -54,12 +54,15 @@
 
 
 
-#outcome-section button {
-    border: none;
+#outcome-section .outcome-label {
+    display: inline-block;
+    margin: 0;
     background-color: #000000;
     color: #ffff;
     padding: 5px 25px;
     font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
 }
 
 
@@ -79,12 +82,15 @@
 
 
 
-#goal-section button {
-    border: none;
+#goal-section .outcome-label {
+    display: inline-block;
+    margin: 0;
     background-color: #000000;
     color: #ffff;
     padding: 5px 25px;
     font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
 }
 
 

@@ -34,7 +34,6 @@ function FormI() {
     }
 
     setErrors(newErrors);
-    console.log("Validation Errors:", newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
