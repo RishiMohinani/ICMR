@@ -75,6 +75,13 @@ function App() {
   console.log(user);
 
   const getUser = async () => {
+    // Google login redirects back with the token in the URL fragment (#token=...).
+    const hashToken = new URLSearchParams(window.location.hash.slice(1)).get("token");
+    if (hashToken) {
+      localStorage.setItem("token", hashToken);
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+
     try {
       const { data } = await axios.get(`${url}/login/success`,
         { withCredentials: true }
